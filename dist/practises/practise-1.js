@@ -1,0 +1,102 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+let users = [];
+let nextId = 1;
+function createUser(input) {
+    const newUser = {
+        id: nextId++,
+        createdAt: new Date(),
+        ...input,
+    };
+    users.push(newUser);
+    return newUser;
+}
+function getAllUsers() {
+    return users;
+}
+function getUserById(id) {
+    return users.find((u) => { u.id === id; });
+}
+function getUserByName(name) {
+    const q = name.toLocaleLowerCase();
+    return users.filter((u) => u.firstName.toLowerCase().includes(q) ||
+        u.lastName.toLocaleLowerCase().includes(q));
+}
+function updateUser(id, changes) {
+    const user = getUserById(id);
+    if (!user)
+        return;
+    Object.assign(user, changes);
+    return user;
+}
+function deleteUser(id) {
+    const index = users.findIndex(u => u.id === id);
+    if (index === -1)
+        return false;
+    users.splice(index, 1);
+    return true;
+}
+const nikoo = createUser({
+    firstName: "nikoo",
+    lastName: "Agdasi",
+    isActive: true,
+    number: 9120228260,
+    address: {
+        city: "tehran",
+        country: "Iran",
+        zipCode: 9885
+    }
+});
+const ali = createUser({
+    firstName: "Kamyar",
+    lastName: "Ahmadi",
+    isActive: false,
+    number: 9121783139,
+    address: {
+        city: "Tabriz",
+        country: "Iran",
+        zipCode: 78552
+    }
+});
+const arthur = createUser({
+    firstName: "Arthur",
+    lastName: "Morgan",
+    isActive: true,
+    age: 37,
+    number: 1178586587,
+    address: {
+        city: "CA",
+        country: "USA",
+        zipCode: 445823
+    }
+});
+const johnny = createUser({
+    firstName: "Jonny",
+    lastName: "Silverhand",
+    isActive: false,
+    age: 55,
+    email: "johnnySArasaka@nc.com",
+    number: 154789354,
+    address: {
+        city: "Night City",
+        country: "USA",
+        zipCode: 3654
+    }
+});
+const dutch = createUser({
+    firstName: "Dutch",
+    lastName: "Van der lind",
+    isActive: true,
+    age: 65,
+    number: 22547622875,
+    address: {
+        city: "CA",
+        country: "USA",
+        zipCode: 655585
+    }
+});
+updateUser(dutch.id, { age: 70 });
+console.log(getAllUsers());
+console.log(getUserByName("nikoo"));
+console.log(deleteUser(nikoo.id));
+//# sourceMappingURL=practise-1.js.map

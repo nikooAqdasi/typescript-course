@@ -97,7 +97,7 @@ const johnny = createUser({
     lastName: "Silverhand",
     isActive: false,
     age: 55,
-    email: "johnnySFUCKArasaka@nc.com",
+    email: "johnnySArasaka@nc.com",
     number: 154789354,
     address: {
         city: "Night City",
@@ -117,5 +117,8 @@ const dutch = createUser({
         zipCode: 655585
     }
 });
+updateUser(dutch.id, { age: 70 });
 console.log(getAllUsers());
+console.log(getUserByName("nikoo"));
+console.log(deleteUser(nikoo.id));
 //# sourceMappingURL=index.js.map
